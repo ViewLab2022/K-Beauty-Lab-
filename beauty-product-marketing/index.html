@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--sur
         <a class="btn btn-dark" href="#schedule">10회 일정 보기 · 查看课程安排</a>
         <a class="btn btn-ghost" id="hero-book" href="#" target="_blank" rel="noopener">교재 열기 (한국어)</a>
         <a class="btn btn-ghost" id="hero-book-zh" href="#" target="_blank" rel="noopener">打开教材（中文）</a>
-        <a class="btn btn-ghost" id="hero-slides" href="#" target="_blank" rel="noopener">부교재 슬라이드 · 辅助幻灯片</a>
+        <a class="btn btn-ghost" id="hero-slides" href="#" target="_blank" rel="noopener">부교재 슬라이드 PDF · 辅助幻灯片</a>
       </div>
     </div>
   </section>
@@ -445,8 +445,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--sur
     document.getElementById('hero-book').href = base + 'ko/';
     document.getElementById('hero-book-zh').href = base + 'zh/';
   } else { document.getElementById('hero-book').remove(); document.getElementById('hero-book-zh').remove(); }
-  const slideAt = i => (L.slides && L.slideStarts && L.slideStarts[i]) ? `${L.slides}#slide-${L.slideStarts[i]}` : (L.slides || '');
-  if (L.slides) document.getElementById('hero-slides').href = L.slides;
+  const slideAt = i => L.slidesPdfDir ? `${L.slidesPdfDir.replace(/\/?$/, '/')}session${nn(i)}.pdf` : '';
+  if (L.slidesPdf) document.getElementById('hero-slides').href = L.slidesPdf;
   else document.getElementById('hero-slides').remove();
 
   S.forEach((s, i) => {
@@ -458,7 +458,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--sur
         <div class="row"><dt>사전과제</dt><dd>${s.p}<span class="zh">${s.pz}</span></dd></div>
         <div class="row"><dt>조사 활동</dt><dd>${s.a}<span class="zh">${s.az}</span></dd></div>
         <div class="row"><dt>산출물</dt><dd>${s.o}${s.ds ? ` <span class="tag">${s.ds}</span>` : ''}<span class="zh">${s.oz}</span></dd></div>
-        <div class="acts">${link(book(i, 'ko'), (i + 1) + '회차 교재', '韩语')}${link(book(i, 'zh'), '中文教材', '中文')}${link(slideAt(i), '부교재 슬라이드', '辅助幻灯片')}</div>
+        <div class="acts">${link(book(i, 'ko'), (i + 1) + '회차 교재', '韩语')}${link(book(i, 'zh'), '中文教材', '中文')}${link(slideAt(i), '슬라이드 PDF', '幻灯片')}</div>
       </dl>`;
     document.getElementById(i < 5 ? 'wk1' : 'wk2').append(d);
   });
@@ -471,7 +471,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--sur
       <div class="acts">${link(t.sheet, '입력 시트', '表格')}${link(t.folder, '캡처 폴더', '文件夹')}</div>`;
     document.getElementById('teams-list').append(c);
   }
-  document.getElementById('shared').innerHTML = link(L.worksheets, '한중 활동지·양식', '中韩活动单') + link(L.slides, '부교재 슬라이드', '辅助幻灯片') + link(L.slidesPdf, '부교재 PDF', 'PDF');
+  document.getElementById('shared').innerHTML = link(L.worksheets, '한중 활동지·양식', '中韩活动单') + link(L.slidesPdf, '부교재 슬라이드 전체 PDF', '辅助幻灯片全集');
 
   document.getElementById('ds-body').innerHTML = DS.map(r => `<tr><td><code>${r[0]}</code></td><td>${r[1]}<br><span class="zh">${r[2]}</span></td><td>${r[3]}회</td></tr>`).join('');
   document.getElementById('code-body').innerHTML = CODES.map(r => `<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td class="zh">「${r[3]}」</td></tr>`).join('');

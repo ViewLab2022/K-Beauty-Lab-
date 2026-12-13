@@ -8,14 +8,10 @@ window.COURSE_LINKS = {
   // 회차 버튼은 이 주소 뒤에 ko/session01/ 처럼 자동으로 붙여 연결됩니다.
   textbook: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/',
 
-  // 부교재 슬라이드 (Claude Slides, 한중 병기). 공개 링크입니다.
-  slides: 'https://claude.ai/artifact/LqrL3rwanf1wQGWRm8XFBk',
-
-  // 각 회차가 시작하는 슬라이드 번호 (회차 제목 슬라이드). 덱에 슬라이드를 넣거나 빼면 이 번호도 고쳐 주세요.
-  slideStarts: [3, 41, 57, 88, 114, 133, 198, 299, 314, 325],
-
-  // 부교재 슬라이드 PDF (claude.ai 접속이 어려운 환경용). 덱에서 PDF로 내려받아 올린 뒤 주소를 넣으세요.
-  slidesPdf: '',
+  // 부교재 슬라이드 PDF (한중 병기). 교재 사이트에 올린 파일입니다.
+  // 전체 PDF 주소와, 회차별 PDF(session01.pdf ~ session10.pdf)가 있는 폴더 주소입니다.
+  slidesPdf: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/full.pdf',
+  slidesPdfDir: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/',
 
   // 특정 회차를 다른 주소로 보내고 싶을 때만 채웁니다 (1회차부터 10회차까지 순서대로).
   sessions: ['', '', '', '', '', '', '', '', '', ''],
