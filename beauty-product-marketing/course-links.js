@@ -6,12 +6,12 @@
 window.COURSE_LINKS = {
   // 「뷰티상품 마케팅」 교재 (화장품 마케팅 교재 사이트 안의 별도 폴더)
   // 회차 버튼은 이 주소 뒤에 ko/session01/ 처럼 자동으로 붙여 연결됩니다.
-  textbook: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/',
+  textbook: 'https://viewlab2022.github.io/Cosmetic-Marketing/beauty-product-marketing/',
 
   // 부교재 슬라이드 PDF (한중 병기). 교재 사이트에 올린 파일입니다.
   // 전체 PDF 주소와, 회차별 PDF(session01.pdf ~ session10.pdf)가 있는 폴더 주소입니다.
-  slidesPdf: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/full.pdf',
-  slidesPdfDir: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/',
+  slidesPdf: 'https://viewlab2022.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/full.pdf',
+  slidesPdfDir: 'https://viewlab2022.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/',
 
   // 회차별 추가 활동 가이드 PDF. 앞의 숫자가 회차입니다. 해당 회차에 「활동 가이드」 버튼이 생깁니다.
   guides: {
