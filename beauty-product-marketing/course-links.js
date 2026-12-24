@@ -13,6 +13,11 @@ window.COURSE_LINKS = {
   slidesPdf: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/full.pdf',
   slidesPdfDir: 'https://bonbonjyl2-web.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/',
 
+  // 회차별 추가 활동 가이드 PDF. 앞의 숫자가 회차입니다. 해당 회차에 「활동 가이드」 버튼이 생깁니다.
+  guides: {
+    5: { url: 'https://viewlab2022.github.io/Cosmetic-Marketing/beauty-product-marketing/files/slides/session05-survey-guide.pdf', ko: '설문 문항 개발 가이드', zh: '问卷题目开发指南' }
+  },
+
   // 특정 회차를 다른 주소로 보내고 싶을 때만 채웁니다 (1회차부터 10회차까지 순서대로).
   sessions: ['', '', '', '', '', '', '', '', '', ''],
 
