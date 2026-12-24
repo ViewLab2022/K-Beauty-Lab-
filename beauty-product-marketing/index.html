@@ -446,6 +446,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--sur
     document.getElementById('hero-book-zh').href = base + 'zh/';
   } else { document.getElementById('hero-book').remove(); document.getElementById('hero-book-zh').remove(); }
   const slideAt = i => L.slidesPdfDir ? `${L.slidesPdfDir.replace(/\/?$/, '/')}session${nn(i)}.pdf` : '';
+  const guide = i => { const g = (L.guides || {})[i + 1]; return g && g.url ? link(g.url, esc(g.ko), esc(g.zh)) : ''; };
   if (L.slidesPdf) document.getElementById('hero-slides').href = L.slidesPdf;
   else document.getElementById('hero-slides').remove();
 
@@ -458,7 +459,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 56px;background:var(--sur
         <div class="row"><dt>사전과제</dt><dd>${s.p}<span class="zh">${s.pz}</span></dd></div>
         <div class="row"><dt>조사 활동</dt><dd>${s.a}<span class="zh">${s.az}</span></dd></div>
         <div class="row"><dt>산출물</dt><dd>${s.o}${s.ds ? ` <span class="tag">${s.ds}</span>` : ''}<span class="zh">${s.oz}</span></dd></div>
-        <div class="acts">${link(book(i, 'ko'), (i + 1) + '회차 교재', '韩语')}${link(book(i, 'zh'), '中文教材', '中文')}${link(slideAt(i), '슬라이드 PDF', '幻灯片')}</div>
+        <div class="acts">${link(book(i, 'ko'), (i + 1) + '회차 교재', '韩语')}${link(book(i, 'zh'), '中文教材', '中文')}${link(slideAt(i), '슬라이드 PDF', '幻灯片')}${guide(i)}</div>
       </dl>`;
     document.getElementById(i < 5 ? 'wk1' : 'wk2').append(d);
   });
